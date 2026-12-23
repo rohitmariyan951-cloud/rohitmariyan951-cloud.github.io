@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Marian — Resume</title>
+  <style>
+    /* Minimal Swiss Two-Column Resume — inspired by the Sanat Rath layout */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --ink: #111318;
+      --body: #4b5563;
+      --muted: #9ca3af;
+      --label: #a1a8b3;
+      --blue: #2f7fd4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only toolbar (hidden when printing/saving PDF) */
+    .toolbar {
+      max-width: 210mm;
+      margin: 18px auto 0;
+      padding: 10px 18px;
+      background: #111318;
+      color: #f9fafb;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 9pt;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 8.5pt;
+      padding: 6px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .toolbar a {
+      background: transparent;
+      color: #f3f4f6;
+    }
+
+    /* Exact A4 Sheet */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 28px;
+      padding: 20mm 18mm 18mm;
+      background: #ffffff;
+      box-shadow: 0 24px 60px -24px rgba(17, 19, 24, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 13mm;
+      align-items: start;
+      margin-bottom: 16mm;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 27pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--ink);
+    }
+
+    .role {
+      margin: 2px 0 0;
+      font-size: 25.5pt;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+      color: var(--blue);
+    }
+
+    .contact {
+      padding-top: 3px;
+      font-size: 9pt;
+      line-height: 1.65;
+      color: #27272a;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .contact a {
+      color: #27272a;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .contact-subtle {
+      color: #6b7280;
+      font-size: 8.4pt;
+    }
+
+    /* Two-Column Editorial Grid */
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 13mm;
+      align-items: start;
+    }
+
+    .section-label {
+      margin: 0 0 8mm;
+      font-size: 10.2pt;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--label);
+    }
+
+    .col-block + .col-block {
+      margin-top: 12mm;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 9.5mm;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 11.4pt;
+      line-height: 1.28;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .entry-title span {
+      font-weight: 400;
+      color: #27272a;
+    }
+
+    .entry-title .slash {
+      color: #9ca3af;
+      font-weight: 400;
+      margin: 0 3px;
+    }
+
+    .entry-meta {
+      margin: 3px 0 6px;
+      font-size: 7.9pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .entry-desc {
+      margin: 0;
+      font-size: 8.95pt;
+      line-height: 1.56;
+      color: var(--body);
+    }
+
+    /* Skills */
+    .skill-group {
+      margin-bottom: 6.2mm;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-line {
+      margin: 0;
+      font-size: 8.9pt;
+      line-height: 1.58;
+      color: var(--body);
+    }
+
+    .skill-line strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .dot {
+      color: #9ca3af;
+      margin: 0 1px;
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Rohit Marian</strong> · Minimal Two-Column Resume (A4 · 1 Page)</span>
+    <div style="display:flex;gap:8px;">
+      <a href="../index.html">← Back to Portfolio</a>
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <h1 class="name">Rohit Marian</h1>
+        <p class="role">Software<br />Developer</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:rohitmariyan951@gmail.com">rohitmariyan951@gmail.com</a>
+        <a href="tel:+917904762892">+91 79047 62892</a>
+        <span>Chennai, Tamil Nadu</span>
+        <a class="contact-subtle" href="https://rohitmariyan951-cloud.github.io">rohitmariyan951-cloud.github.io</a>
+        <a class="contact-subtle" href="https://github.com/rohitmariyan951-cloud">github.com/rohitmariyan951-cloud</a>
+      </div>
+    </header>
+
+    <!-- TWO-COLUMN BODY -->
+    <div class="content">
+      <!-- LEFT COLUMN: PROJECTS & EXPERIENCE -->
+      <div>
+        <div class="col-block">
+          <h2 class="section-label">Projects</h2>
+
+          <article class="entry">
+            <h3 class="entry-title">Skin Disease Detection <span class="slash">/</span> <span>Final Year Project</span></h3>
+            <div class="entry-meta">2026 &nbsp;·&nbsp; Python, ML, React.js</div>
+            <p class="entry-desc">
+              Built an AI-powered web application for skin condition identification
+              using image analysis, achieving 92% reported accuracy. Developed the
+              React.js interface and assisted in integrating a nearby dermatology
+              specialist recommendation feature.
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3 class="entry-title">Legacy PHP Website <span class="slash">/</span> <span>Modernization</span></h3>
+            <div class="entry-meta">2026 &nbsp;·&nbsp; PHP, MySQL</div>
+            <p class="entry-desc">
+              Modernized a legacy PHP website and updated its administration panel.
+              Worked across PHP and MySQL to improve compatibility, usability, and
+              ongoing site maintenance.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-block">
+          <h2 class="section-label">Work Experience</h2>
+
+          <article class="entry">
+            <h3 class="entry-title">Straive <span class="slash">/</span> <span>Journal Editorial Office</span></h3>
+            <div class="entry-meta">2026 &nbsp;·&nbsp; 2 Months</div>
+            <p class="entry-desc">
+              Reviewed submitted journal manuscripts and routed eligible submissions
+              to editors for further review. Handled author queries and supported the
+              editorial workflow with clear, timely communication.
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3 class="entry-title">Freelance <span class="slash">/</span> <span>Digital Marketing</span></h3>
+            <div class="entry-meta">2024 – Present &nbsp;·&nbsp; Chennai</div>
+            <p class="entry-desc">
+              Created social media content and executed digital brand-promotion
+              strategies to build online visibility and consistent audience presence.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: EDUCATION, TRAINING & SKILLS -->
+      <div>
+        <div class="col-block">
+          <h2 class="section-label">Education</h2>
+
+          <article class="entry">
+            <h3 class="entry-title">KCG College <span class="slash">/</span> <span>B.Tech AI &amp; DS</span></h3>
+            <div class="entry-meta">2026 &nbsp;·&nbsp; Chennai</div>
+            <p class="entry-desc">
+              Artificial Intelligence &amp; Data Science. Focused on machine learning,
+              data analysis, statistics, and full-stack web projects.
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3 class="entry-title">Shrishti Vidhyashram <span class="slash">/</span> <span>HSC</span></h3>
+            <div class="entry-meta">2021 &nbsp;·&nbsp; Vellore</div>
+            <p class="entry-desc">
+              Higher Secondary Certificate under the CBSE curriculum.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-block">
+          <h2 class="section-label">Training</h2>
+
+          <article class="entry">
+            <h3 class="entry-title">FIIT Institute <span class="slash">/</span> <span>Python Full Stack</span></h3>
+            <div class="entry-meta">Feb 2026 – Sep 2026 &nbsp;·&nbsp; Chennai</div>
+            <p class="entry-desc">
+              Hands-on training in front-end, back-end, database, and web application development.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-block">
+          <h2 class="section-label">Skills</h2>
+
+          <div class="skill-group">
+            <p class="skill-line">
+              <strong>Languages:</strong> Python <span class="dot">•</span> SQL <span class="dot">•</span> JavaScript <span class="dot">•</span> PHP
+            </p>
+          </div>
+
+          <div class="skill-group">
+            <p class="skill-line">
+              <strong>Web:</strong> React.js <span class="dot">•</span> HTML <span class="dot">•</span> CSS <span class="dot">•</span> Admin Panels
+            </p>
+          </div>
+
+          <div class="skill-group">
+            <p class="skill-line">
+              <strong>AI &amp; Data:</strong> Machine Learning <span class="dot">•</span> Data Analysis <span class="dot">•</span> Statistics <span class="dot">•</span> Scikit&#8209;learn <span class="dot">•</span> Pandas <span class="dot">•</span> NumPy <span class="dot">•</span> Matplotlib
+            </p>
+          </div>
+
+          <div class="skill-group">
+            <p class="skill-line">
+              <strong>Tools:</strong> MySQL <span class="dot">•</span> Git <span class="dot">•</span> GitHub <span class="dot">•</span> VS Code <span class="dot">•</span> Jupyter Notebook
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
