@@ -71,7 +71,7 @@
       width: 210mm;
       height: 297mm;
       margin: 0 auto 28px;
-      padding: 17mm 18mm 16mm;
+      padding: 18mm 18mm 16mm;
       background: #ffffff;
       box-shadow: 0 24px 60px -24px rgba(17, 19, 24, 0.28);
       display: flex;
@@ -82,9 +82,9 @@
     .header {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: 13mm;
+      gap: 14mm;
       align-items: start;
-      margin-bottom: 9mm;
+      margin-bottom: 13mm;
     }
 
     .name {
@@ -139,44 +139,29 @@
       font-weight: 600;
     }
 
-    .bio-block {
-      margin: 0 0 11mm;
-      padding: 0 0 7mm;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .bio-text {
-      margin: 0;
-      font-size: 9.8pt;
-      line-height: 1.5;
-      font-weight: 600;
-      color: #1f2937;
-      max-width: 100%;
-    }
-
     /* Two-Column Editorial Grid */
     .content {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: 13mm;
+      gap: 14mm;
       align-items: start;
     }
 
     .section-label {
-      margin: 0 0 8mm;
-      font-size: 10.2pt;
+      margin: 0 0 5.5mm;
+      font-size: 10pt;
       font-weight: 600;
       letter-spacing: 0.01em;
       color: var(--label);
     }
 
     .col-block + .col-block {
-      margin-top: 12mm;
+      margin-top: 9.5mm;
     }
 
     /* Entries */
     .entry {
-      margin-bottom: 9.5mm;
+      margin-bottom: 7mm;
     }
 
     .entry:last-child {
@@ -185,8 +170,8 @@
 
     .entry-title {
       margin: 0;
-      font-size: 11.4pt;
-      line-height: 1.28;
+      font-size: 11.1pt;
+      line-height: 1.26;
       color: var(--ink);
       font-weight: 700;
       letter-spacing: -0.015em;
@@ -204,8 +189,8 @@
     }
 
     .entry-meta {
-      margin: 3px 0 6px;
-      font-size: 7.9pt;
+      margin: 2.5px 0 4.5px;
+      font-size: 7.7pt;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -214,9 +199,17 @@
 
     .entry-desc {
       margin: 0;
-      font-size: 8.95pt;
-      line-height: 1.56;
+      font-size: 8.85pt;
+      line-height: 1.54;
       color: var(--body);
+    }
+
+    .bio-copy {
+      margin: 0;
+      font-size: 9.15pt;
+      line-height: 1.56;
+      font-weight: 500;
+      color: #1f2937;
     }
 
     /* Skills */
@@ -289,17 +282,19 @@
       </div>
     </header>
 
-    <!-- BOLD PROFESSIONAL BIO -->
-    <section class="bio-block" aria-label="Professional Bio">
-      <p class="bio-text">
-        B.Tech AI &amp; Data Science graduate (2026) building Python, Machine Learning, and Full-Stack web applications — backed by hands-on React.js, PHP, MySQL, and SQL project work. Ready to contribute from day one as an entry-level Software Developer, Python Developer, or Data Analyst.
-      </p>
-    </section>
-
     <!-- TWO-COLUMN BODY -->
     <div class="content">
-      <!-- LEFT COLUMN: PROJECTS & EXPERIENCE -->
+      <!-- LEFT COLUMN: BIO, PROJECTS & EXPERIENCE -->
       <div>
+        <div class="col-block">
+          <h2 class="section-label">Bio</h2>
+          <p class="bio-copy">
+            AI &amp; Data Science graduate who builds clean web apps and practical ML tools
+            with Python, React, PHP, and SQL. Focused on solving real problems, shipping
+            working code, and growing into a strong full-stack or data engineer.
+          </p>
+        </div>
+
         <div class="col-block">
           <h2 class="section-label">Projects</h2>
 
